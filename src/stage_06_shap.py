@@ -115,7 +115,9 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.4))
     for ax, model, name in zip(axes, ["LR", "RF"], ["Logistic Regression", "Random Forest"]):
         imp = importance[model].sort_values("share")
-        ax.barh(imp["field"], imp["share"], color="grey", edgecolor="black")
+        labels = {"hour": "Hour of day", "day_of_week": "Day of week", "month": "Month",
+                  "segment": "Road segment", "collision_type": "Collision type"}
+        ax.barh([labels[f] for f in imp["field"]], imp["share"], color="grey", edgecolor="black")
         ax.set_title(name)
         ax.set_xlabel("Share of mean |SHAP|")
     fig.tight_layout()

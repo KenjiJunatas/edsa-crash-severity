@@ -1,6 +1,6 @@
-2026-11-21 10:01:29,686 INFO python 3.13.18 | platform Linux-6.18.44-fc-v726-x86_64-with-glibc2.39 | config /home/claude/edsa-crash-severity/config/settings.yaml | config sha256 c288e7c61cca393710e4b4cbbf5cd4358d794d3a5d41db7ac09b8c5e7cf1c188
-2026-11-21 10:01:29,799 INFO LR additivity check: max |sum(SHAP) + base - model output| = 6.66e-16
-2026-11-21 10:01:29,900 INFO LR importance shares: {'hour': 0.244, 'day_of_week': 0.131, 'month': 0.064, 'segment': 0.271, 'collision_type': 0.291}
-2026-11-21 10:04:25,554 INFO RF additivity check: max |sum(SHAP) + base - model output| = 3.53e-09
-2026-11-21 10:04:25,660 INFO RF importance shares: {'hour': 0.146, 'day_of_week': 0.124, 'month': 0.017, 'segment': 0.365, 'collision_type': 0.349}
-2026-11-21 10:04:25,825 INFO Spearman rank correlation of field importance (LR vs RF): 0.900
+2026-11-21 10:06:30,012 INFO python 3.13.18 | platform Linux-6.18.44-fc-v726-x86_64-with-glibc2.39 | config /home/claude/edsa-crash-severity/config/settings.yaml | config sha256 c288e7c61cca393710e4b4cbbf5cd4358d794d3a5d41db7ac09b8c5e7cf1c188
+2026-11-21 10:06:30,117 INFO LR additivity check: max |sum(SHAP) + base - model output| = 6.66e-16
+2026-11-21 10:06:30,234 INFO LR importance shares: {'hour': 0.244, 'day_of_week': 0.131, 'month': 0.064, 'segment': 0.271, 'collision_type': 0.291}
+2026-11-21 10:09:31,348 INFO RF additivity check: max |sum(SHAP) + base - model output| = 3.53e-09
+2026-11-21 10:09:31,511 INFO RF importance shares: {'hour': 0.146, 'day_of_week': 0.124, 'month': 0.017, 'segment': 0.365, 'collision_type': 0.349}
+2026-11-21 10:09:31,750 INFO Spearman rank correlation of field importance (LR vs RF): 0.900

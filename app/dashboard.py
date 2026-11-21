@@ -66,6 +66,6 @@ with tab1:
 
 with tab2:
     pivot = grid.pivot(index="segment", columns="hour", values="mean_score")
-    st.dataframe(pivot.style.format("{:.3f}").background_gradient(cmap="Greys", axis=None), use_container_width=True)
+    st.dataframe(pivot.style.format("{:.3f}").background_gradient(cmap="Greys", axis=None), width="stretch")
     st.caption("Average model score with other inputs drawn from the training records. "
                "Describes the model, not observed crash counts.")
