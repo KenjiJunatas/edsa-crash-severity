@@ -37,8 +37,11 @@ with tab1:
     choice = {k: c.selectbox(LABELS[k], cats[k]) for k, c in zip(inputs, cols)}
     X = pd.DataFrame([choice])[inputs]
     score = float(pipe.predict_proba(X)[:, 1][0])
-    st.metric("Model score for injury or fatal crash", f"{score:.3f}",
-              "Above cutoff" if score >= meta["cutoff"] else "Below cutoff", delta_color="off")
+    st.metric("Model score for injury or fatal crash", f"{score:.3f}")
+    if score >= meta["cutoff"]:
+        st.error(f"At or above the cutoff ({meta['cutoff']:.3f}): flagged as a likely injury or fatal crash.")
+    else:
+        st.success(f"Below the cutoff ({meta['cutoff']:.3f}): not flagged.")
 
     @st.cache_resource
     def explainer():
@@ -61,11 +64,25 @@ with tab1:
     contrib = {k: float(np.asarray(sv)[0, [i for i, n in enumerate(names) if n.startswith(k + "_")]].sum())
                for k in inputs}
     st.subheader(f"Contribution of each input (SHAP, {scale} scale)")
-    st.bar_chart(pd.Series({LABELS[k]: v for k, v in contrib.items()}))
+    import altair as alt
+    cdf = pd.DataFrame({"Input": [LABELS[k] for k in contrib], "Contribution": list(contrib.values())})
+    cdf["Effect"] = np.where(cdf.Contribution >= 0, "Raises the score", "Lowers the score")
+    chart = (alt.Chart(cdf).mark_bar(size=26)
+             .encode(x=alt.X("Contribution:Q", title=f"Contribution ({scale} scale)"),
+                     y=alt.Y("Input:N", sort="-x", title=None, axis=alt.Axis(labelLimit=250, labelOverlap=False, labelFontSize=13)),
+                     color=alt.Color("Effect:N", scale=alt.Scale(domain=["Raises the score", "Lowers the score"],
+                                                                 range=["#b2182b", "#2166ac"]),
+                                     legend=alt.Legend(title=None, orient="bottom")),
+                     tooltip=["Input", alt.Tooltip("Contribution:Q", format=".4f")])
+             .properties(height=alt.Step(40)))
+    st.altair_chart(chart, width="stretch")
     st.caption("Contributions describe the model's behavior relative to the training records; they are not causes.")
 
 with tab2:
-    pivot = grid.pivot(index="segment", columns="hour", values="mean_score")
-    st.dataframe(pivot.style.format("{:.3f}").background_gradient(cmap="Greys", axis=None), width="stretch")
+    pivot = grid.pivot(index="hour", columns="segment", values="mean_score")
+    pivot.index.name = "Hour"
+    st.dataframe(pivot.style.format("{:.3f}").background_gradient(cmap="YlOrRd", axis=None, text_color_threshold=0.25),
+                 width="stretch", height=878)
+    st.caption("Darker red = higher average model score for an injury or fatal crash.")
     st.caption("Average model score with other inputs drawn from the training records. "
                "Describes the model, not observed crash counts.")
