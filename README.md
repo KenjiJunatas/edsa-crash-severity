@@ -35,6 +35,7 @@ python3 -m venv .venv
 | 06 SHAP | LinearExplainer (LR) and TreeExplainer (RF), grouped by field, additivity check | Yes |
 | 07 dashboard assets | Model chosen from validation only; segment × hour score grid | — |
 | 08 descriptives | Counts and recorded severe shares | — |
+| 09 MMARAS comparison | Rank agreement with official 2015–2016 Metro Manila MMARAS figures (collision type, hour) | descriptive |
 
 Safeguards: stages 02–03 refuse to run after the test lock exists; stage 04 refuses to run if the config changed after stage 02; SHAP values must add up to the model output; the automated tests check the split, the counts, the metric arithmetic, the locks, and bit-identical reruns.
 
@@ -53,7 +54,7 @@ RF − LR ROC-AUC: −0.010, 95% bootstrap interval [−0.019, −0.001]. Averag
 
 ## Limits
 
-Predictive patterns in recorded 2007–2016 EDSA crashes only; not causes, not current conditions, not a dispatch tool.
+Predictive patterns in recorded 2007–2016 EDSA crashes only; not causes, not current conditions, not a dispatch tool. The EDSA file contains almost no pedestrian crashes (5 of 22,071 records list a pedestrian casualty; no hit-pedestrian type), so results do not apply to them. Collision-type and hour severity patterns match the official 2015–2016 Metro Manila MMARAS reports (Spearman 1.00 and 0.92).
 
 ## Citation of the data
 

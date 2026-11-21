@@ -1,0 +1,12 @@
+{
+  "collision_spearman": 1.0,
+  "hour_spearman": 0.917391304347826,
+  "mmaras_severe_share_by_year": {
+    "2015": 0.18430162631386288,
+    "2016": 0.15405865242128758
+  },
+  "mmaras_hit_pedestrian_records_2015_2016": 8961,
+  "mmaras_hit_pedestrian_fatal_2015_2016": 357,
+  "mmaras_hit_pedestrian_share_of_fatal": 0.37777777777777777,
+  "mmaras_hit_pedestrian_severe": 8958
+}
