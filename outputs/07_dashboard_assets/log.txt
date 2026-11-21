@@ -1,0 +1,2 @@
+2026-11-21 10:04:26,385 INFO python 3.13.18 | platform Linux-6.18.44-fc-v726-x86_64-with-glibc2.39 | config /home/claude/edsa-crash-severity/config/settings.yaml | config sha256 c288e7c61cca393710e4b4cbbf5cd4358d794d3a5d41db7ac09b8c5e7cf1c188
+2026-11-21 10:04:31,043 INFO dashboard assets written for RF

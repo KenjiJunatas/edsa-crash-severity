@@ -1,0 +1,38 @@
+{
+  "archive_sha256": "4aa08adbbf986fae61250c76c30029a968e95e49e7f8d18d79d15965ac07797f",
+  "steps": [
+    {
+      "step": "records in released file",
+      "records": 22072
+    },
+    {
+      "step": "exact duplicate records removed",
+      "records": 0
+    },
+    {
+      "step": "repeated incident IDs removed (first kept)",
+      "records": 1
+    },
+    {
+      "step": "records without a valid date excluded",
+      "records": 0
+    },
+    {
+      "step": "records with placeholder time 00:00:00/00:00:01 (hour set to Unknown, kept)",
+      "records": 56
+    },
+    {
+      "step": "records outside 2007-2016 excluded",
+      "records": 0
+    },
+    {
+      "step": "records with missing or unrecognized severity excluded",
+      "records": 0,
+      "values": {}
+    },
+    {
+      "step": "records retained",
+      "records": 22071
+    }
+  ]
+}

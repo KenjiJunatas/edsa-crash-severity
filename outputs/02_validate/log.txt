@@ -1,0 +1,26 @@
+2026-11-21 09:58:11,221 INFO python 3.13.18 | platform Linux-6.18.44-fc-v726-x86_64-with-glibc2.39 | config /home/claude/edsa-crash-severity/config/settings.yaml | config sha256 c288e7c61cca393710e4b4cbbf5cd4358d794d3a5d41db7ac09b8c5e7cf1c188
+2026-11-21 09:58:11,246 INFO training records: 11633 (775 positive); test records are not used in this stage
+2026-11-21 09:58:11,698 INFO LR {'C': 0.1} mean validation ROC-AUC 0.662461
+2026-11-21 09:58:12,145 INFO LR {'C': 1} mean validation ROC-AUC 0.661217
+2026-11-21 09:58:12,556 INFO LR {'C': 10} mean validation ROC-AUC 0.660901
+2026-11-21 09:58:16,529 INFO RF {'n_estimators': 200, 'max_depth': 4, 'min_samples_leaf': 5} mean validation ROC-AUC 0.663320
+2026-11-21 09:58:20,649 INFO RF {'n_estimators': 200, 'max_depth': 4, 'min_samples_leaf': 10} mean validation ROC-AUC 0.663954
+2026-11-21 09:58:25,110 INFO RF {'n_estimators': 200, 'max_depth': 6, 'min_samples_leaf': 5} mean validation ROC-AUC 0.661543
+2026-11-21 09:58:29,399 INFO RF {'n_estimators': 200, 'max_depth': 6, 'min_samples_leaf': 10} mean validation ROC-AUC 0.662777
+2026-11-21 09:58:34,167 INFO RF {'n_estimators': 200, 'max_depth': 8, 'min_samples_leaf': 5} mean validation ROC-AUC 0.661042
+2026-11-21 09:58:38,906 INFO RF {'n_estimators': 200, 'max_depth': 8, 'min_samples_leaf': 10} mean validation ROC-AUC 0.662394
+2026-11-21 09:58:44,968 INFO RF {'n_estimators': 300, 'max_depth': 4, 'min_samples_leaf': 5} mean validation ROC-AUC 0.662125
+2026-11-21 09:58:50,753 INFO RF {'n_estimators': 300, 'max_depth': 4, 'min_samples_leaf': 10} mean validation ROC-AUC 0.662675
+2026-11-21 09:58:57,347 INFO RF {'n_estimators': 300, 'max_depth': 6, 'min_samples_leaf': 5} mean validation ROC-AUC 0.661934
+2026-11-21 09:59:03,580 INFO RF {'n_estimators': 300, 'max_depth': 6, 'min_samples_leaf': 10} mean validation ROC-AUC 0.662803
+2026-11-21 09:59:11,022 INFO RF {'n_estimators': 300, 'max_depth': 8, 'min_samples_leaf': 5} mean validation ROC-AUC 0.660716
+2026-11-21 09:59:17,829 INFO RF {'n_estimators': 300, 'max_depth': 8, 'min_samples_leaf': 10} mean validation ROC-AUC 0.661670
+2026-11-21 09:59:27,272 INFO RF {'n_estimators': 500, 'max_depth': 4, 'min_samples_leaf': 5} mean validation ROC-AUC 0.661095
+2026-11-21 09:59:36,914 INFO RF {'n_estimators': 500, 'max_depth': 4, 'min_samples_leaf': 10} mean validation ROC-AUC 0.661569
+2026-11-21 09:59:47,111 INFO RF {'n_estimators': 500, 'max_depth': 6, 'min_samples_leaf': 5} mean validation ROC-AUC 0.660994
+2026-11-21 09:59:57,644 INFO RF {'n_estimators': 500, 'max_depth': 6, 'min_samples_leaf': 10} mean validation ROC-AUC 0.662538
+2026-11-21 10:00:08,658 INFO RF {'n_estimators': 500, 'max_depth': 8, 'min_samples_leaf': 5} mean validation ROC-AUC 0.659523
+2026-11-21 10:00:19,578 INFO RF {'n_estimators': 500, 'max_depth': 8, 'min_samples_leaf': 10} mean validation ROC-AUC 0.661159
+2026-11-21 10:00:19,596 INFO LR selected {'C': 0.1}; cutoff 0.644874 (out-of-fold F1 0.2060)
+2026-11-21 10:00:19,603 INFO RF selected {'n_estimators': 200, 'max_depth': 4, 'min_samples_leaf': 10}; cutoff 0.521551 (out-of-fold F1 0.2094)
+2026-11-21 10:00:19,642 INFO dashboard model (validation only): RF

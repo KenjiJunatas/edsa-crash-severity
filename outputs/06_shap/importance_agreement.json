@@ -1,0 +1,4 @@
+{
+  "spearman_rank_correlation_of_field_importance": 0.8999999999999998,
+  "note": "LR on log-odds scale, RF on probability scale; compared by share and rank only"
+}

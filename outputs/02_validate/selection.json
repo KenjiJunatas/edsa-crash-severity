@@ -1,0 +1,29 @@
+{
+  "selected": {
+    "LR": {
+      "params": {
+        "C": 0.1
+      },
+      "mean_val_roc_auc": 0.6624613889996901,
+      "cutoff": 0.6448736582904568,
+      "oof_f1_at_cutoff": 0.20598680872653477,
+      "oof_roc_auc": 0.66188765233305
+    },
+    "RF": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      "mean_val_roc_auc": 0.6639540103265495,
+      "cutoff": 0.5215506694695191,
+      "oof_f1_at_cutoff": 0.2094488188976378,
+      "oof_roc_auc": 0.661740295545428
+    }
+  },
+  "dashboard_model": "RF",
+  "dashboard_rule": "higher selected-setting mean validation ROC-AUC; exact tie favors LR",
+  "config_sha256": "c288e7c61cca393710e4b4cbbf5cd4358d794d3a5d41db7ac09b8c5e7cf1c188",
+  "n_train": 11633,
+  "n_train_positive": 775
+}

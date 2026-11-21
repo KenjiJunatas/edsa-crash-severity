@@ -1,0 +1,91 @@
+{
+  "categories": {
+    "hour": [
+      "00",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "Unknown"
+    ],
+    "day_of_week": [
+      "Friday",
+      "Monday",
+      "Saturday",
+      "Sunday",
+      "Thursday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "month": [
+      "April",
+      "August",
+      "December",
+      "February",
+      "January",
+      "July",
+      "June",
+      "March",
+      "May",
+      "November",
+      "October",
+      "September"
+    ],
+    "segment": [
+      "Caloocan",
+      "Makati",
+      "Mandaluyong",
+      "Pasay",
+      "Quezon City",
+      "San Juan",
+      "Unknown"
+    ],
+    "collision_type": [
+      "Angle Impact",
+      "Hit Object",
+      "Multiple",
+      "No Collision Stated",
+      "Other",
+      "Rear-End",
+      "Self-Accident",
+      "Side Swipe"
+    ]
+  },
+  "reference": {
+    "hour": "10",
+    "day_of_week": "Friday",
+    "month": "October",
+    "segment": "Quezon City",
+    "collision_type": "No Collision Stated"
+  },
+  "merged_into_other": {
+    "hour": {},
+    "day_of_week": {},
+    "month": {},
+    "segment": {},
+    "collision_type": {
+      "Head-On": 45
+    }
+  },
+  "unknown_label": "Unknown",
+  "other_label": "Other"
+}

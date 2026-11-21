@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*
+!data/raw/README.md
+tests/_out/
+tests/_fixture/
+.pytest_cache/

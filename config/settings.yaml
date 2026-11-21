@@ -1,0 +1,91 @@
+# Frozen analysis settings for the EDSA crash severity comparison.
+# The "table", "date_format", "columns", "severity_values", and "segments" sections were filled in
+# from the stage_00 inspection of the released file, BEFORE stage 02 was run. Stage 02 records a hash of this file; stage 04 refuses to run
+# if the file has changed since then, so settings cannot be adjusted after test results are seen.
+
+project:
+  seed: 42
+  raw_archive: data/raw/RTA_EDSA_2007-2016.xls   # file in RTA_EDSA_2007-2016.zip, Mendeley Data hwbf6n4krw v1
+  outputs: outputs
+
+# Which table inside the archive to use (null: the only table, or all tables if they share columns).
+table: RTA_EDSA_2007-2016.xls::EDSA   # the crash records; other sheets (cach1, Tree_HID) are not crash records
+# Explicit date format (e.g. "%m/%d/%Y" or "%Y-%m-%d %H:%M:%S"). null = inferred, with a warning,
+# which is acceptable only if stage_00 shows an unambiguous format.
+date_format: "%Y-%m-%d %H:%M:%S"   # DATETIME_PST (Philippine time); DATE_UTC/TIME_UTC are UTC and not used
+
+# Names of the columns in the released file (filled in from stage_00 output).
+columns:
+  date: DATETIME_PST          # local date and time; hour is taken from it
+  time: null
+  location: [ADDRESS, LOCATION_TEXT]   # first non-missing is used
+  collision_type: COLLISION_TYPE
+  severity: SEVERITY
+  record_id: INCIDENTDETAILS_ID
+  main_cause: MAIN_CAUSE      # EXCLUDED: assessed after the crash (and blank for 98.6% of records)
+# Fields deliberately NOT used as inputs (decided from stage_00 before any model was fitted):
+#   killed_*, injured_*, DESC      -> casualty counts / narrative that reveal the outcome (leakage)
+#   MAIN_CAUSE                     -> assessed after the crash
+#   WEATHER, LIGHT                 -> blank ("None") for 21,768 of 22,072 records; present only for
+#                                     non-RSU reports, so they would mainly encode the reporting source
+#   REPORTING_AGENCY               -> describes who recorded the crash, not the crash
+#   Y, X, ROAD, DATE_UTC, TIME_UTC -> coordinates/road/UTC time; location is represented by segment
+
+# Mapping from released severity values (lower-cased, trimmed) to the outcome.
+severity_values:
+  positive: [fatal, injury]          # coded 1
+  zero: [property]                   # released spelling of property-damage-only
+
+# Road segment rule: the EDSA city named LAST in the location text (addresses end with the city,
+# e.g. "EDSA Pasay Road Makati" -> Makati). No city found -> "Unknown".
+# Fixed after stage_00 and before stage 02; to be reviewed by the transportation engineer.
+segments:
+  - {segment: Caloocan, keywords: [caloocan]}
+  - {segment: Quezon City, keywords: [quezon city, q.c.]}
+  - {segment: San Juan, keywords: [san juan]}
+  - {segment: Mandaluyong, keywords: [mandaluyong]}
+  - {segment: Makati, keywords: [makati]}
+  - {segment: Pasay, keywords: [pasay]}
+
+split:
+  train_years: [2007, 2014]   # inclusive
+  test_years: [2015, 2016]    # inclusive
+
+preparation:
+  rare_category_min_train_count: 30   # categories with fewer training records -> "Other"
+  unknown_label: Unknown
+  other_label: Other
+
+inputs: [hour, day_of_week, month, segment, collision_type]
+
+validation:
+  n_folds: 5
+
+search:
+  logistic_regression:
+    C: [0.1, 1, 10]
+  random_forest:
+    n_estimators: [200, 300, 500]
+    max_depth: [4, 6, 8]
+    min_samples_leaf: [5, 10]
+
+fixed_model_settings:
+  logistic_regression: {solver: lbfgs, max_iter: 5000, tol: 0.0001}
+  random_forest: {criterion: gini, max_features: sqrt, bootstrap: true, min_samples_split: 2, n_jobs: 1}   # 1 worker: bit-identical reruns
+
+cutoff:
+  rule: max_f1_out_of_fold     # chosen from out-of-fold training predictions only
+  reference_cutoff: 0.50
+
+learning_curves:
+  fractions: [0.25, 0.50, 0.75, 1.00]
+  seeds: [42, 43, 44]
+
+bootstrap:
+  repetitions: 2000
+  seed: 42
+  alpha: 0.05
+
+shap:
+  local_examples_per_cell: 3     # test crashes per (TP, FP, FN, TN) cell for local explanations
+  tree_background_size: 500      # training records sampled as the TreeExplainer reference

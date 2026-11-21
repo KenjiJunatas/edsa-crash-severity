@@ -1,0 +1,3 @@
+baseline,roc_auc,average_precision,note
+always zero (property damage only),0.5,0.07108641502203487,constant score; AP equals the positive share
+collision type only (training severe share),0.6294338455071923,0.12786634825833798,

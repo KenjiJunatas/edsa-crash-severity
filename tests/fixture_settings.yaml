@@ -1,0 +1,104 @@
+project:
+  seed: 42
+  raw_archive: tests/_fixture/synthetic.zip
+  outputs: tests/_out
+table: null
+date_format: '%m/%d/%Y'
+columns:
+  date: DATE
+  time: TIME
+  location: LOCATION
+  collision_type: COLLISION TYPE
+  severity: SEVERITY
+  main_cause: MAIN CAUSE
+  record_id: null
+severity_values:
+  positive:
+  - fatal
+  - injury
+  zero:
+  - property damage
+segments:
+- segment: Caloocan
+  keywords:
+  - caloocan
+- segment: Quezon City
+  keywords:
+  - quezon city
+  - q.c.
+- segment: San Juan
+  keywords:
+  - san juan
+- segment: Mandaluyong
+  keywords:
+  - mandaluyong
+- segment: Makati
+  keywords:
+  - makati
+- segment: Pasay
+  keywords:
+  - pasay
+split:
+  train_years:
+  - 2007
+  - 2014
+  test_years:
+  - 2015
+  - 2016
+preparation:
+  rare_category_min_train_count: 30
+  unknown_label: Unknown
+  other_label: Other
+inputs:
+- hour
+- day_of_week
+- month
+- segment
+- collision_type
+validation:
+  n_folds: 5
+search:
+  logistic_regression:
+    C:
+    - 0.1
+    - 1
+    - 10
+  random_forest:
+    n_estimators:
+    - 50
+    max_depth:
+    - 4
+    - 6
+    min_samples_leaf:
+    - 10
+fixed_model_settings:
+  logistic_regression:
+    solver: lbfgs
+    max_iter: 5000
+    tol: 0.0001
+  random_forest:
+    criterion: gini
+    max_features: sqrt
+    bootstrap: true
+    min_samples_split: 2
+    n_jobs: 1
+cutoff:
+  rule: max_f1_out_of_fold
+  reference_cutoff: 0.5
+learning_curves:
+  fractions:
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+  seeds:
+  - 42
+  - 43
+  - 44
+bootstrap:
+  repetitions: 200
+  seed: 42
+  alpha: 0.05
+shap:
+  local_examples_per_cell: 3
+  tree_background_size: 500
