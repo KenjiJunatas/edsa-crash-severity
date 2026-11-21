@@ -54,7 +54,7 @@ RF − LR ROC-AUC: −0.010, 95% bootstrap interval [−0.019, −0.001]. Averag
 
 ## Limits
 
-Predictive patterns in recorded 2007–2016 EDSA crashes only; not causes, not current conditions, not a dispatch tool. The EDSA file contains almost no pedestrian crashes (5 of 22,071 records list a pedestrian casualty; no hit-pedestrian type), so results do not apply to them. Collision-type and hour severity patterns match the official 2015–2016 Metro Manila MMARAS reports (Spearman 1.00 and 0.92).
+Predictive patterns in recorded 2007–2016 EDSA crashes only; not causes, not current conditions, not a dispatch tool. The EDSA file contains almost no pedestrian crashes (5 of 22,071 records list a pedestrian casualty; no hit-pedestrian type), so results do not apply to them. Collision-type and hour severity patterns match the official 2015–2016 Metro Manila MMARAS reports (Spearman 1.00 and 0.92) and the official EDSA 2024 tables (0.76 and 0.77). The file holds fewer than half of officially recorded EDSA crashes (12,635 in 2017 vs 5,528 in the file for 2016), and the official EDSA severe share rose from 6.3% (2017) to 16.9–21.5% (2022–2025), so models would need retraining for present use.
 
 ## Citation of the data
 

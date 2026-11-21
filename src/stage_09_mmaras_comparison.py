@@ -31,6 +31,29 @@ HOURS_2016 = [(25, 349, 1735), (25, 423, 1940), (26, 402, 1695), (27, 390, 1555)
               (12, 748, 4956), (15, 788, 5951), (10, 732, 5205), (10, 784, 4380), (13, 663, 4292), (31, 668, 3981)]
 TOTALS = {"2015": (519, 17103, 95615), "2016": (426, 16416, 109322)}
 
+# EDSA-only official tables: (fatal, non-fatal injury, grand total) by city.
+# 2017: Table 7; 2022: "EDSA By District (City) per case basis"; 2024: Table 2.8a / Appendix 7.1a;
+# 2025: Table 2.5a of the respective MMARAS annual reports.
+EDSA_CITY = {
+    "2017": {"Quezon City": (8, 379, 6038), "Mandaluyong": (1, 114, 2191), "San Juan": (1, 8, 140),
+             "Caloocan": (3, 37, 455), "Makati": (4, 121, 2589), "Pasay": (2, 117, 1222)},
+    "2022": {"Quezon City": (21, 863, 3683), "Mandaluyong": (2, 258, 1510), "San Juan": (0, 14, 67),
+             "Caloocan": (0, 82, 267), "Makati": (4, 317, 1520), "Pasay": (2, 158, 962)},
+    "2024": {"Quezon City": (13, 968, 4455), "Mandaluyong": (3, 244, 1612), "San Juan": (0, 16, 70),
+             "Caloocan": (1, 78, 297), "Makati": (3, 306, 1720), "Pasay": (2, 111, 719)},
+    "2025": {"Quezon City": (5, 786, 4284), "Mandaluyong": (0, 199, 1525), "San Juan": (0, 17, 101),
+             "Caloocan": (0, 73, 287), "Makati": (4, 253, 1634), "Pasay": (4, 78, 569)},
+}
+# EDSA 2024, Appendix 7.1d (severe = fatal + non-fatal injury, total) and Appendix 7.1c (by hour)
+EDSA_2024_COLLISION = {"Self-Accident": (360, 543), "Other": (12, 40), "Multiple": (145, 368),
+                       "Angle Impact": (103, 701), "No Collision Stated": (41, 264), "Hit Object": (58, 346),
+                       "Side Swipe": (501, 3190), "Rear-End": (320, 2947)}
+EDSA_2024_HIT_PEDESTRIAN = (9, 122, 131)
+EDSA_2024_HOURS = [(2, 38, 201), (2, 49, 176), (1, 41, 137), (2, 46, 157), (3, 67, 207), (1, 91, 243),
+                   (0, 122, 404), (2, 136, 481), (0, 113, 515), (1, 93, 417), (0, 71, 426), (1, 58, 410),
+                   (0, 69, 393), (0, 67, 386), (0, 53, 438), (1, 67, 537), (0, 75, 557), (0, 67, 460),
+                   (3, 55, 463), (1, 74, 458), (0, 63, 367), (1, 58, 291), (1, 82, 375), (0, 62, 329)]
+
 
 def main():
     cfg = load_config()
@@ -63,6 +86,30 @@ def main():
         "mmaras_hit_pedestrian_share_of_fatal": sum(a for a, _, _ in HIT_PEDESTRIAN) / sum(f for f, _, _ in TOTALS.values()),
         "mmaras_hit_pedestrian_severe": hp_sev,
     }
+    # EDSA-only official comparison
+    seg = pd.read_csv(desc / "by_segment.csv").set_index("segment")
+    cities = list(EDSA_CITY["2017"])
+    e = pd.DataFrame({"segment": cities})
+    e["dataset_2007_2016"] = [(seg.loc[c, "severe_train"] + seg.loc[c, "severe_test"]) /
+                              (seg.loc[c, "records_train"] + seg.loc[c, "records_test"]) for c in cities]
+    e["dataset_2015_2016"] = [float(seg.loc[c, "severe_share_test"]) for c in cities]
+    for y, d in EDSA_CITY.items():
+        e[f"official_{y}"] = [(d[c][0] + d[c][1]) / d[c][2] for c in cities]
+    e.to_csv(od / "edsa_city_comparison.csv", index=False)
+    summary["edsa_official_totals"] = {y: {"records": sum(v[2] for v in d.values()),
+                                           "severe_share": sum(v[0] + v[1] for v in d.values()) / sum(v[2] for v in d.values())}
+                                       for y, d in EDSA_CITY.items()}
+    summary["edsa_city_spearman_vs_dataset"] = {y: float(e["dataset_2007_2016"].corr(e[f"official_{y}"], method="spearman"))
+                                                for y in EDSA_CITY}
+    c24 = pd.DataFrame({"collision_type": list(EDSA_2024_COLLISION),
+                        "official_2024_share": [a / b for a, b in EDSA_2024_COLLISION.values()]})
+    c24["dataset_test_share"] = [float(ct.loc[k, "severe_share_test"]) for k in c24["collision_type"]]
+    c24.to_csv(od / "edsa_2024_collision_comparison.csv", index=False)
+    summary["edsa_2024_collision_spearman"] = float(c24["official_2024_share"].corr(c24["dataset_test_share"], method="spearman"))
+    h24 = pd.Series([(a + b) / t for a, b, t in EDSA_2024_HOURS])
+    summary["edsa_2024_hour_spearman"] = float(h24.corr(h["edsa_all_years_severe_share"], method="spearman"))
+    summary["edsa_2024_hit_pedestrian"] = {"fatal": EDSA_2024_HIT_PEDESTRIAN[0], "injury": EDSA_2024_HIT_PEDESTRIAN[1],
+                                           "total": EDSA_2024_HIT_PEDESTRIAN[2]}
     write_json(summary, od / "summary.json")
     log.info("collision-type rank correlation %.3f; hour rank correlation %.3f",
              summary["collision_spearman"], summary["hour_spearman"])

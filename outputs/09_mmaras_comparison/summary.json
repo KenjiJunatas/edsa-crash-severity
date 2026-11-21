@@ -8,5 +8,36 @@
   "mmaras_hit_pedestrian_records_2015_2016": 8961,
   "mmaras_hit_pedestrian_fatal_2015_2016": 357,
   "mmaras_hit_pedestrian_share_of_fatal": 0.37777777777777777,
-  "mmaras_hit_pedestrian_severe": 8958
+  "mmaras_hit_pedestrian_severe": 8958,
+  "edsa_official_totals": {
+    "2017": {
+      "records": 12635,
+      "severe_share": 0.0629204590423427
+    },
+    "2022": {
+      "records": 8009,
+      "severe_share": 0.2148832563366213
+    },
+    "2024": {
+      "records": 8873,
+      "severe_share": 0.19666403696607687
+    },
+    "2025": {
+      "records": 8400,
+      "severe_share": 0.16892857142857143
+    }
+  },
+  "edsa_city_spearman_vs_dataset": {
+    "2017": 0.8285714285714287,
+    "2022": 0.2571428571428572,
+    "2024": 0.7142857142857143,
+    "2025": 0.6
+  },
+  "edsa_2024_collision_spearman": 0.7619047619047621,
+  "edsa_2024_hour_spearman": 0.7704347826086956,
+  "edsa_2024_hit_pedestrian": {
+    "fatal": 9,
+    "injury": 122,
+    "total": 131
+  }
 }

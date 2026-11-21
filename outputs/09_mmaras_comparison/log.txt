@@ -1,2 +1,2 @@
-2026-11-21 10:22:37,548 INFO python 3.13.18 | platform Linux-6.18.44-fc-v726-x86_64-with-glibc2.39 | config /home/claude/edsa-crash-severity/config/settings.yaml | config sha256 c288e7c61cca393710e4b4cbbf5cd4358d794d3a5d41db7ac09b8c5e7cf1c188
-2026-11-21 10:22:38,171 INFO collision-type rank correlation 1.000; hour rank correlation 0.917
+2026-11-21 10:31:04,599 INFO python 3.13.18 | platform Linux-6.18.44-fc-v726-x86_64-with-glibc2.39 | config /home/claude/edsa-crash-severity/config/settings.yaml | config sha256 c288e7c61cca393710e4b4cbbf5cd4358d794d3a5d41db7ac09b8c5e7cf1c188
+2026-11-21 10:31:05,434 INFO collision-type rank correlation 1.000; hour rank correlation 0.917
