@@ -1,6 +1,6 @@
 # EDSA Crash Severity: Logistic Regression vs Random Forest
 
-Code and outputs for the undergraduate thesis *Comparative Analysis of Logistic Regression and Random Forest for Predicting Injury and Fatal Crash Severity on EDSA, Metro Manila, Using MMDA Road Crash Records from 2007 to 2016* (BS Computer Science, Adamson University; Chuyat, Hines, Junatas, Rellora).
+Code and outputs *Comparative Analysis of Logistic Regression and Random Forest for Predicting Injury and Fatal Crash Severity on EDSA, Metro Manila, Using MMDA Road Crash Records from 2007 to 2016*
 
 The study asks whether information known when a crash is first reported (hour, day of week, month, road segment, collision type) can separate EDSA crashes that involved injury or death from property-damage-only crashes, and whether Logistic Regression (LR) or Random Forest (RF) does this better. Models are trained on 2007–2014 records and evaluated once on 2015–2016 records.
 
